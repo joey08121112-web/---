@@ -1,0 +1,41 @@
+{
+    "setting":  {
+                    "es6":  true,
+                    "postcss":  true,
+                    "minified":  true,
+                    "uglifyFileName":  false,
+                    "enhance":  true,
+                    "packNpmRelationList":  [
+
+                                            ],
+                    "babelSetting":  {
+                                         "ignore":  [
+
+                                                    ],
+                                         "disablePlugins":  [
+
+                                                            ],
+                                         "outputPath":  ""
+                                     },
+                    "useCompilerPlugins":  false,
+                    "minifyWXML":  true
+                },
+    "compileType":  "miniprogram",
+    "simulatorPluginLibVersion":  {
+
+                                  },
+    "packOptions":  {
+                        "ignore":  [
+
+                                   ],
+                        "include":  [
+
+                                    ]
+                    },
+    "appid":  "wx864d5b86d2f7e28d",
+    "editorSetting":  {
+
+                      },
+    "projectname":  "校园生活圈",
+    "cloudfunctionRoot":  "cloudfunctions/"
+}

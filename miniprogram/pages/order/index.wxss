@@ -1,0 +1,393 @@
+page {
+  background: #F8F5F2;
+}
+
+.order-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 14px 0;
+}
+
+.header {
+  background: linear-gradient(135deg, #FF5722 0%, #FF8A50 50%, #FFB300 100%);
+  border-radius: 20px;
+  padding: 18px 16px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(255, 87, 34, 0.22);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sub {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.area-scroll {
+  margin-top: 12px;
+  white-space: nowrap;
+}
+
+.area-row {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.area-chip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #F0EDE8;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.area-chip.active {
+  color: #FFFFFF;
+  border-color: #FF5722;
+  background: #FF5722;
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.25);
+}
+
+.area-icon {
+  font-size: 15px;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.data-card {
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.data-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.data-source {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.data-loading {
+  font-size: 11px;
+  color: #FF5722;
+}
+
+.data-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.data-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #F8F5F2;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #F0EDE8;
+}
+
+.mini-btn.orange {
+  background: #FFF3F0;
+  color: #FF5722;
+  border-color: #FFB9A5;
+}
+
+.shop-wrap {
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.shop-scroll {
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
+.shop-row {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.shop-chip {
+  flex-shrink: 0;
+  width: 170px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #FFF3F0;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.shop-chip.active {
+  border-color: #FF5722;
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(255, 87, 34, 0.12);
+}
+
+.shop-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.shop-tag {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #888;
+}
+
+.list-head {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: #888;
+}
+
+.product-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-card {
+  display: flex;
+  gap: 12px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.thumb {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  background: #FFF3F0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.note {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #FF5722;
+  line-height: 1.4;
+}
+
+.price-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 900;
+  color: #FF5722;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+
+.step-btn.minus {
+  background: #F5F5F5;
+  color: #777;
+}
+
+.step-btn.minus.disabled {
+  color: #CCC;
+}
+
+.step-btn.plus {
+  background: #FF5722;
+  color: #FFFFFF;
+}
+
+.qty {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+}
+
+.bottom-space {
+  height: 108px;
+}
+
+.cart-bar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #1A1A1A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+.cart-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.cart-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge {
+  position: absolute;
+  left: 26px;
+  top: -6px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  text-align: center;
+  background: #FF5722;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cart-total {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cart-tip {
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.checkout-btn {
+  margin: 0;
+  min-width: 104px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 16px;
+  background: #FF5722;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+
+.checkout-btn::after {
+  border: none;
+}
+
+.tap-scale {
+  transform: scale(0.97);
+}

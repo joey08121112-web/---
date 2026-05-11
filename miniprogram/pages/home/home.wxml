@@ -1,0 +1,134 @@
+<view class="home-page">
+  <view class="top-header">
+    <view class="header-row">
+      <view>
+        <view class="greeting">{{greeting}}</view>
+        <view class="username">{{userName}}</view>
+      </view>
+      <view class="avatar tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapCard">
+        <text class="avatar-emoji">😊</text>
+      </view>
+    </view>
+
+    <view class="search-bar tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-text">{{searchPlaceholder}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <swiper
+      class="banner-swiper"
+      indicator-dots="false"
+      autoplay="true"
+      interval="4000"
+      circular="true"
+      bindchange="onBannerChange"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-card tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapCard">
+          <view class="banner-left">
+            <view class="banner-tag">{{item.tag}}</view>
+            <view class="banner-title">{{item.title}}</view>
+            <view class="banner-subtitle">{{item.subtitle}}</view>
+          </view>
+          <view class="banner-emoji">{{item.emoji}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="dots">
+      <view wx:for="{{banners}}" wx:key="id" class="dot {{index === currentBanner ? 'active' : ''}}"></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">快捷服务</view>
+    <scroll-view class="quick-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="quick-row">
+        <view
+          wx:for="{{quickServices}}"
+          wx:key="id"
+          class="quick-item tap-scale"
+          hover-class="tap-scale-active"
+          hover-stay-time="100"
+          data-name="{{item.name}}"
+          bindtap="onTapService"
+        >
+          <view class="quick-icon-wrap" style="background: {{item.iconBg}};">
+            <text class="quick-icon">{{item.icon}}</text>
+          </view>
+          <view class="quick-name">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="notice-card tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapCard">
+    <view class="notice-icon-wrap">
+      <text class="notice-icon">📢</text>
+    </view>
+    <view class="notice-main">
+      <view class="notice-title">{{notice.title}}</view>
+      <view class="notice-text">{{notice.text}}</view>
+    </view>
+    <view class="notice-time">{{notice.time}}</view>
+  </view>
+
+  <view class="order-card tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapCard">
+    <view class="order-header">
+      <view class="order-left">
+        <view class="order-tag">{{activeOrder.type}}</view>
+        <view class="order-merchant">{{activeOrder.merchant}}</view>
+      </view>
+      <view class="order-status">{{activeOrder.status}}</view>
+    </view>
+
+    <view class="order-progress">
+      <block wx:for="{{activeOrder.steps}}" wx:key="index">
+        <view class="progress-node">
+          <view class="step-dot {{index <= activeOrder.stepIndex ? 'active' : ''}}">{{index + 1}}</view>
+          <view class="step-text {{index <= activeOrder.stepIndex ? 'active' : ''}}">{{item}}</view>
+        </view>
+        <view wx:if="{{index < activeOrder.steps.length - 1}}" class="step-line {{index < activeOrder.stepIndex ? 'active' : ''}}"></view>
+      </block>
+    </view>
+
+    <view class="order-item">
+      <view class="order-item-left">
+        <view class="order-thumb">{{activeOrder.item.thumb}}</view>
+        <view class="order-name">{{activeOrder.item.name}}</view>
+      </view>
+      <view class="order-price">{{activeOrder.item.price}}</view>
+    </view>
+  </view>
+
+  <view class="section hot-section">
+    <view class="section-header">
+      <view class="section-title">热门推荐</view>
+      <view class="section-more tap-scale" hover-class="tap-scale-active" hover-stay-time="100" bindtap="onTapMore">更多 &gt;</view>
+    </view>
+
+    <view class="hot-grid">
+      <view
+        wx:for="{{hotList}}"
+        wx:key="id"
+        class="hot-card tap-scale"
+        hover-class="tap-scale-active"
+        hover-stay-time="100"
+        bindtap="onTapCard"
+      >
+        <view class="hot-thumb">{{item.emoji}}</view>
+        <view class="hot-info">
+          <view class="hot-name">{{item.name}}</view>
+          <view class="hot-meta">
+            <view class="hot-price">{{item.price}}</view>
+            <view class="hot-publisher">{{item.publisher}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/order/index",
+    "pages/order-confirm/index",
+    "pages/pickup/index",
+    "pages/pickup-publish/index",
+    "pages/meal-publish/index",
+    "pages/merchant-orders/index",
+    "pages/idle/index",
+    "pages/idle-publish/index",
+    "pages/profile/index",
+    "pages/login/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF5722",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "校园生活圈",
+    "backgroundColor": "#F8F5F2",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "tabBar": {
+    "color": "#8A8A8A",
+    "selectedColor": "#FF5722",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/order/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/pickup-publish/index",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  }
+}

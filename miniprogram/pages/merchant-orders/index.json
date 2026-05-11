@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "商家订单管理",
+  "navigationBarBackgroundColor": "#FF5722",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

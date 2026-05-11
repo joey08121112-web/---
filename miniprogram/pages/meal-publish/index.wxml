@@ -1,0 +1,87 @@
+<view class="publish-page">
+  <view class="header-card">
+    <view class="title">发布餐品</view>
+    <view class="sub">选择食堂或商家，填写商品信息并上传图片，订单页会直接读取这些内容。</view>
+  </view>
+
+  <view class="panel card">
+    <view class="panel-title">商家选择</view>
+
+    <view class="field">
+      <text class="label">区域</text>
+      <picker mode="selector" range="{{areaOptions}}" value="{{areaIndex}}" bindchange="onAreaChange">
+        <view class="picker">{{currentAreaText}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">商家</text>
+      <picker wx:if="{{!customShopMode}}" mode="selector" range="{{shopOptions}}" value="{{shopIndex}}" bindchange="onShopChange">
+        <view class="picker">{{currentShopText}}</view>
+      </picker>
+      <view wx:else class="inline-row">
+        <input class="input" placeholder="请输入新商家名称" value="{{customShopName}}" bindinput="onCustomShopInput" />
+      </view>
+    </view>
+
+    <view class="switch-row">
+      <view class="switch-label">如果没有这个商家，可直接新建</view>
+      <view class="mini-btn" bindtap="toggleCustomShopMode" hover-class="tap-scale" hover-stay-time="60">
+        {{customShopButtonText}}
+      </view>
+    </view>
+
+    <view class="status-line">当前数据源：{{catalogModeText}}</view>
+    <view class="status-line">云端读取状态：{{catalogLoadingText}}</view>
+  </view>
+
+  <view class="panel card">
+    <view class="panel-title">商品信息</view>
+
+    <view class="field">
+      <text class="label">商品名称</text>
+      <input class="input" placeholder="例如 招牌牛肉饭" data-field="name" value="{{form.name}}" bindinput="onInput" />
+    </view>
+
+    <view class="row">
+      <view class="field half">
+        <text class="label">价格</text>
+        <input class="input" type="digit" placeholder="例如 18.8" data-field="price" value="{{form.price}}" bindinput="onInput" />
+      </view>
+      <view class="field half">
+        <text class="label">表情</text>
+        <input class="input" placeholder="例如 🍛" data-field="emoji" value="{{form.emoji}}" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">商品说明</text>
+      <textarea class="textarea" maxlength="100" placeholder="例如 牛肉+蔬菜+米饭，现做现发" data-field="desc" value="{{form.desc}}" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">商家备注（可选）</text>
+      <textarea class="textarea" maxlength="100" placeholder="例如 可备注少辣/不要葱" data-field="note" value="{{form.note}}" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">商品图片</text>
+      <view class="image-box">
+        <image wx:if="{{form.imageUrl}}" class="image-preview" src="{{form.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="image-empty">暂无图片</view>
+      </view>
+      <view class="btn-row compact">
+        <button class="mini-action ghost" bindtap="chooseImage">选择图片</button>
+        <button class="mini-action light" bindtap="clearImage">清除图片</button>
+      </view>
+      <view class="file-tip">图片已上传到云存储：{{form.imageFileText}}</view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn ghost" bindtap="fillDemo">填充示例</button>
+      <button class="btn primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">发布餐品</button>
+    </view>
+
+    <button class="link-btn" bindtap="goOrderPage">返回订单页 &gt;</button>
+  </view>
+</view>

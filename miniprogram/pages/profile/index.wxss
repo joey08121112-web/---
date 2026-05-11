@@ -1,0 +1,304 @@
+page {
+  background: #F8F5F2;
+}
+
+.profile-page {
+  padding: 16px;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #FF5722 0%, #FF8A50 50%, #FFB300 100%);
+  border-radius: 20px;
+  padding: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.avatar.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.user-main {
+  min-width: 0;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stats-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 900;
+  color: #FF5722;
+}
+
+.stat-label {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #777;
+}
+
+.action-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-btn {
+  width: calc(50% - 4px);
+  height: 38px;
+  line-height: 38px;
+  border-radius: 19px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.meal {
+  background: #FFE9DF;
+  color: #FF5722;
+}
+
+.action-btn.publish {
+  background: #FF5722;
+  color: #fff;
+}
+
+.action-btn.hall {
+  background: #FFF3F0;
+  color: #FF5722;
+}
+
+.action-btn.merchant {
+  background: #FFE9DF;
+  color: #FF5722;
+}
+
+.section {
+  margin-top: 12px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.filter-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: #F8F5F2;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-chip.active {
+  background: #FF5722;
+  color: #fff;
+}
+
+.empty {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #999;
+}
+
+.meal-card {
+  margin-top: 10px;
+  background: #F8F5F2;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.meal-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meal-order-no {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: #777;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meal-status {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.meal-status.pending {
+  color: #FF9800;
+}
+
+.meal-status.accepted,
+.meal-status.preparing,
+.meal-status.delivering {
+  color: #4CAF50;
+}
+
+.meal-status.completed {
+  color: #666;
+}
+
+.meal-status.cancelled {
+  color: #999;
+}
+
+.meal-summary {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #1A1A1A;
+  font-weight: 700;
+}
+
+.meal-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #777;
+}
+
+.meal-bottom {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ECE6DF;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.meal-total {
+  color: #FF5722;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.meal-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.meal-action-btn {
+  flex: 1;
+  height: 34px;
+  line-height: 34px;
+  border-radius: 17px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.meal-action-btn::after {
+  border: none;
+}
+
+.meal-action-btn.primary {
+  background: #FF5722;
+  color: #fff;
+}
+
+.meal-action-btn.ghost {
+  background: #FFF3F0;
+  color: #FF5722;
+}
+
+.record-card {
+  margin-top: 10px;
+  background: #F8F5F2;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.record-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-status {
+  font-size: 12px;
+  color: #FF5722;
+  font-weight: 700;
+}
+
+.record-meta {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #777;
+}
+
+.loading {
+  margin-top: 10px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}

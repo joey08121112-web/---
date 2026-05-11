@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">发布闲置</view>
+    <view class="text-muted">页面初始化完成，后续可在此开发具体功能。</view>
+  </view>
+</view>

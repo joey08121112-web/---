@@ -1,0 +1,112 @@
+<view class="profile-page">
+  <view class="profile-header">
+    <image wx:if="{{profile.avatarUrl}}" class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill"></image>
+    <view wx:else class="avatar empty">🙂</view>
+
+    <view class="user-main">
+      <view class="name">{{profile.name || '未登录用户'}}</view>
+      <view wx:if="{{userRole === 'student'}}" class="meta">学号 {{profile.studentId || '-'}} · {{profile.dormitory || '-'}} {{profile.room || ''}}</view>
+      <view wx:else class="meta">店铺 {{profile.shopName || '未设置'}} · 商家账号</view>
+    </view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-card">
+      <view class="stat-value">{{mealOrderCount}}</view>
+      <view class="stat-label">我的餐饮单</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-value">{{publishedCount}}</view>
+      <view class="stat-label">我的发布</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-value">{{acceptedCount}}</view>
+      <view class="stat-label">我的接单</view>
+    </view>
+  </view>
+
+  <view wx:if="{{userRole === 'student'}}" class="action-row">
+    <button class="action-btn meal" bindtap="goMealOrder">去订餐</button>
+    <button class="action-btn publish" bindtap="goPublish">发布代取</button>
+    <button class="action-btn hall" bindtap="goHall">接单大厅</button>
+  </view>
+
+  <view wx:elif="{{userRole === 'merchant'}}" class="action-row">
+    <button class="action-btn merchant" bindtap="goMerchantOrders">商家订单</button>
+    <button class="action-btn publish" bindtap="goMealPublish">发布餐品</button>
+    <button class="action-btn meal" bindtap="goMealOrder">用户端预览</button>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">我的餐饮订单</view>
+    </view>
+
+    <view class="filter-row">
+      <view wx:for="{{mealFilters}}" wx:key="key" class="{{item.className}}" data-key="{{item.key}}" bindtap="onChangeMealFilter">{{item.text}}</view>
+    </view>
+
+    <view wx:if="{{mealLoading}}" class="empty">加载中...</view>
+
+    <view wx:elif="{{mealOrderList.length === 0}}" class="empty">暂无餐饮订单</view>
+
+    <view wx:else>
+      <view wx:for="{{mealOrderList}}" wx:key="_id" class="meal-card">
+        <view class="meal-top">
+          <view class="meal-order-no">订单号：{{item.orderNo}}</view>
+          <view class="{{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="meal-summary">{{item.summary}}</view>
+        <view class="meal-meta">{{item.deliveryText}} · {{item.timeText}}</view>
+
+        <view class="meal-bottom">
+          <view class="meal-total">合计 ¥{{item.totalText}}</view>
+        </view>
+
+        <view class="meal-actions">
+          <button wx:if="{{item.canAdvance}}" class="meal-action-btn primary" data-id="{{item._id}}" bindtap="advanceMealStatus">{{item.actionText}}</button>
+          <button class="meal-action-btn ghost" data-id="{{item._id}}" bindtap="viewMealDetail">查看详情</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">我的发布（最近5条）</view>
+    </view>
+
+    <view wx:if="{{publishedList.length === 0}}" class="empty">暂无发布记录</view>
+
+    <view wx:else>
+      <view wx:for="{{publishedList}}" wx:key="_id" class="record-card">
+        <view class="record-top">
+          <view class="record-title">{{item.title}}</view>
+          <view class="record-status">{{item.statusText}}</view>
+        </view>
+        <view class="record-meta">悬赏 ¥{{item.rewardText}} · {{item.timeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">我的接单（最近5条）</view>
+    </view>
+
+    <view wx:if="{{acceptedList.length === 0}}" class="empty">暂无接单记录</view>
+
+    <view wx:else>
+      <view wx:for="{{acceptedList}}" wx:key="_id" class="record-card">
+        <view class="record-top">
+          <view class="record-title">{{item.title}}</view>
+          <view class="record-status">{{item.statusText}}</view>
+        </view>
+        <view class="record-meta">收入 ¥{{item.rewardText}} · {{item.timeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+</view>

@@ -1,0 +1,106 @@
+<view class="order-page">
+  <view class="header">
+    <view class="title">校园点餐</view>
+    <view class="sub">支持食堂和商业街商家，先选区域，再选店铺下单</view>
+  </view>
+
+  <view class="data-card card">
+    <view class="data-top">
+      <view class="data-source">数据源：{{catalogSourceText}}</view>
+      <view class="data-loading" wx:if="{{loadingCatalog}}">更新中...</view>
+    </view>
+    <view class="data-hint">{{cloudHint}}</view>
+    <view class="data-actions">
+      <view class="mini-btn" bindtap="reloadCatalog" hover-class="tap-scale" hover-stay-time="60">刷新云端</view>
+      <view class="mini-btn orange" bindtap="initCloudCatalog" hover-class="tap-scale" hover-stay-time="60">一键初始化云端菜单</view>
+    </view>
+  </view>
+
+  <scroll-view class="area-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="area-row">
+      <view
+        wx:for="{{areaTabs}}"
+        wx:key="id"
+        class="{{item.className}}"
+        data-id="{{item.id}}"
+        bindtap="switchArea"
+        hover-class="tap-scale"
+        hover-stay-time="60"
+      >
+        <text class="area-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="shop-wrap card">
+    <view class="section-title">选择商家</view>
+    <scroll-view class="shop-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="shop-row">
+        <view
+          wx:for="{{shopTabs}}"
+          wx:key="id"
+          class="{{item.className}}"
+          data-id="{{item.id}}"
+          bindtap="switchShop"
+          hover-class="tap-scale"
+          hover-stay-time="60"
+        >
+          <view class="shop-name">{{item.name}}</view>
+          <view class="shop-tag">{{item.tagline}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="list-head">
+    <view class="section-title">{{activeShopTitle}}</view>
+    <view class="section-sub">{{activeAreaName}}</view>
+  </view>
+
+  <view class="product-list">
+    <view wx:for="{{productList}}" wx:key="id" class="product-card">
+      <view class="thumb">
+        <image
+          wx:if="{{item.showImage}}"
+          class="thumb-img"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          data-id="{{item.id}}"
+          binderror="onImageError"
+        />
+        <view wx:else class="thumb-fallback">{{item.emoji}}</view>
+      </view>
+
+      <view class="main">
+        <view class="name">{{item.name}}</view>
+        <view class="desc">{{item.desc}}</view>
+        <view wx:if="{{item.hasNote}}" class="note">商家说明：{{item.note}}</view>
+        <view class="price-row">
+          <view class="price">¥{{item.priceText}}</view>
+
+          <view class="stepper">
+            <view class="{{item.minusClass}}" data-id="{{item.id}}" bindtap="onTapMinus" hover-class="tap-scale" hover-stay-time="60">-</view>
+            <view class="qty">{{item.cartQty}}</view>
+            <view class="step-btn plus" data-id="{{item.id}}" bindtap="onTapPlus" hover-class="tap-scale" hover-stay-time="60">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="cart-bar">
+    <view class="cart-left">
+      <view class="cart-icon">🛒</view>
+      <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+      <view>
+        <view class="cart-total">¥{{cartTotalText}}</view>
+        <view class="cart-tip">{{activeAreaName}} · {{activeShopName}}</view>
+      </view>
+    </view>
+
+    <button class="checkout-btn" bindtap="goCheckout" hover-class="tap-scale" hover-stay-time="60">去结算</button>
+  </view>
+</view>

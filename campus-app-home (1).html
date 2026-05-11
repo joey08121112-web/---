@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>校园生活圈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5722;
+    --orange-light: #FF7043;
+    --orange-pale: #FFF3F0;
+    --yellow: #FFB300;
+    --green: #4CAF50;
+    --blue: #2196F3;
+    --purple: #9C27B0;
+    --teal: #009688;
+    --red: #F44336;
+    --pink: #E91E63;
+    --bg: #F8F5F2;
+    --card: #FFFFFF;
+    --text: #1A1A1A;
+    --text-sub: #888;
+    --border: #F0EDE8;
+    --shadow: 0 4px 20px rgba(255,87,34,0.08);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Phone frame */
+  .phone-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: var(--bg);
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 0 0 2px #444;
+    position: relative;
+  }
+
+  /* Status bar */
+  .status-bar {
+    background: transparent;
+    padding: 14px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+  .status-time { font-size: 15px; font-weight: 700; color: white; }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .status-icons span { font-size: 12px; color: white; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--orange) 0%, #FF8A50 50%, var(--yellow) 100%);
+    padding: 0 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -30px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0 20px;
+  }
+  .header-left .greeting {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+  .header-left .username {
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+  .avatar {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .search-bar {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .search-bar span { font-size: 16px; }
+  .search-bar p { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  /* Banner */
+  .banner-section { padding: 20px 20px 0; }
+  .banner {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,87,34,0.3), rgba(255,179,0,0.2));
+  }
+  .banner-text { position: relative; z-index: 1; }
+  .banner-tag {
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .banner-title { font-size: 18px; font-weight: 900; color: white; line-height: 1.2; }
+  .banner-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .banner-emoji { font-size: 52px; position: relative; z-index: 1; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* Dots */
+  .dots { display: flex; gap: 5px; justify-content: center; margin-top: 12px; }
+  .dot { width: 6px; height: 6px; border-radius: 3px; background: #ddd; }
+  .dot.active { width: 18px; background: var(--orange); }
+
+  /* Section */
+  .section { padding: 24px 20px 0; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .section-title { font-size: 17px; font-weight: 900; letter-spacing: -0.3px; }
+  .section-more { font-size: 12px; color: var(--orange); font-weight: 600; }
+
+  /* Main grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .grid-card {
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 110px;
+  }
+  .grid-card:active { transform: scale(0.97); }
+
+  .grid-card .card-icon { font-size: 30px; margin-bottom: 2px; }
+  .grid-card .card-name { font-size: 15px; font-weight: 800; color: white; }
+  .grid-card .card-desc { font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+  .grid-card .card-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 10px; font-weight: 700;
+    color: white;
+  }
+  .grid-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .card-canteen {
+    background: linear-gradient(135deg, #FF5722, #FF7043);
+    box-shadow: 0 8px 24px rgba(255,87,34,0.35);
+  }
+  .card-snack {
+    background: linear-gradient(135deg, #FFB300, #FFC107);
+    box-shadow: 0 8px 24px rgba(255,179,0,0.35);
+  }
+  .card-delivery {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    box-shadow: 0 8px 24px rgba(76,175,80,0.35);
+  }
+  .card-print {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+    box-shadow: 0 8px 24px rgba(33,150,243,0.35);
+  }
+  .card-idle {
+    background: linear-gradient(135deg, #9C27B0, #AB47BC);
+    box-shadow: 0 8px 24px rgba(156,39,176,0.35);
+  }
+  .card-parttime {
+    background: linear-gradient(135deg, #009688, #26A69A);
+    box-shadow: 0 8px 24px rgba(0,150,136,0.35);
+  }
+
+  /* Wide card */
+  .grid-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    min-height: 80px;
+  }
+  .grid-wide .card-icon { font-size: 36px; margin-bottom: 0; }
+  .grid-wide .card-text { flex: 1; }
+  .grid-wide .card-arrow {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: white;
+  }
+
+  /* Quick services */
+  .quick-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .quick-row::-webkit-scrollbar { display: none; }
+  .quick-item {
+    flex-shrink: 0;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 76px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .quick-item:active { transform: scale(0.95); }
+  .quick-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .quick-label { font-size: 11px; font-weight: 600; color: var(--text); text-align: center; }
+
+  /* Notice */
+  .notice-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .notice-icon {
+    width: 36px; height: 36px;
+    background: var(--orange-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .notice-content { flex: 1; overflow: hidden; }
+  .notice-title { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 2px; }
+  .notice-text {
+    font-size: 13px; font-weight: 500; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .notice-time { font-size: 11px; color: var(--text-sub); flex-shrink: 0; }
+
+  /* Active orders */
+  .order-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .order-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .order-from {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .order-tag {
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--orange-pale);
+    color: var(--orange);
+  }
+  .order-name { font-size: 14px; font-weight: 700; }
+  .order-status {
+    font-size: 12px; font-weight: 600;
+    color: var(--green);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .order-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.5;transform:scale(1.3)}
+  }
+
+  .order-progress {
+    display: flex; align-items: center; gap: 0;
+    margin: 12px 0;
+  }
+  .progress-step {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    flex: 1;
+  }
+  .step-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .step-dot.done { background: var(--orange); color: white; }
+  .step-dot.active { background: var(--orange-pale); color: var(--orange); border: 2px solid var(--orange); }
+  .step-dot.pending { background: #F5F5F5; color: #ccc; }
+  .step-label { font-size: 10px; color: var(--text-sub); font-weight: 500; }
+  .progress-line { flex: 1; height: 2px; background: #F0EDE8; margin-top: -18px; position: relative; }
+  .progress-line.done { background: var(--orange); }
+
+  .order-items {
+    display: flex; gap: 8px; align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .item-thumb {
+    width: 32px; height: 32px;
+    background: var(--orange-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .item-info { flex: 1; }
+  .item-name { font-size: 13px; font-weight: 600; }
+  .item-price { font-size: 12px; color: var(--orange); font-weight: 700; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 8px 0 28px;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 6px 0;
+    transition: transform 0.15s;
+  }
+  .nav-item:active { transform: scale(0.92); }
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; font-weight: 600; color: var(--text-sub); }
+  .nav-item.active .nav-label { color: var(--orange); }
+  .nav-item.active .nav-icon { filter: drop-shadow(0 2px 4px rgba(255,87,34,0.4)); }
+  .nav-dot {
+    width: 4px; height: 4px;
+    background: var(--orange);
+    border-radius: 50%;
+    margin-top: -2px;
+  }
+
+  /* Spacing */
+  .pb { height: 100px; }
+
+  /* Animations */
+  .grid-card { animation: slideUp 0.4s ease both; }
+  .grid-card:nth-child(1) { animation-delay: 0.05s; }
+  .grid-card:nth-child(2) { animation-delay: 0.1s; }
+  .grid-card:nth-child(3) { animation-delay: 0.15s; }
+  .grid-card:nth-child(4) { animation-delay: 0.2s; }
+  .grid-card:nth-child(5) { animation-delay: 0.25s; }
+  .grid-card:nth-child(6) { animation-delay: 0.3s; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scrollable */
+  .phone-scroll {
+    height: 844px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .phone-scroll::-webkit-scrollbar { display: none; }
+
+  /* Page indicator */
+  .page-label {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin: 10px 0;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  /* Multiple pages preview */
+  .pages-preview {
+    display: flex;
+    gap: 40px;
+    padding: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .page-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div style="background:#111; padding:30px 20px; text-align:center;">
+  <p style="color:#888;font-family:'Noto Sans SC',sans-serif;font-size:13px;margin-bottom:8px;">📱 校园生活圈 — UI设计预览</p>
+  <p style="color:#555;font-family:'Noto Sans SC',sans-serif;font-size:11px;">可滚动查看完整页面 · 点击各模块可交互</p>
+</div>
+
+<div class="pages-preview">
+
+  <!-- PAGE 1: HOME -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">🏠 首页</p>
+    <div class="phone">
+      <div class="phone-scroll">
+
+        <!-- Status Bar -->
+        <div class="header">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <span>📶</span><span>🔋</span>
+            </div>
+          </div>
+
+          <!-- Header content -->
+          <div class="header-top">
+            <div class="header-left">
+              <p class="greeting">早上好 👋</p>
+              <p class="username">张同学</p>
+            </div>
+            <div class="avatar">😊</div>
+          </div>
+
+          <!-- Search -->
+          <div class="search-bar">
+            <span>🔍</span>
+            <p>搜索服务、商品、兼职…</p>
+          </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner-section">
+          <div class="banner">
+            <div class="banner-text">
+              <span class="banner-tag">🔥 今日特惠</span>
+              <p class="banner-title">外卖代取<br>首单立减2元</p>
+              <p class="banner-sub">校门口→宿舍楼 快速配送</p>
+            </div>
+            <div class="banner-emoji">🛵</div>
+          </div>
+          <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+
+        <!-- Quick services -->
+        <div class="section">
+          <div class="section-header">
+            <span class="section-title">快捷服务</span>
+          </div>
+          <div class="quick-row">
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#FFF3F0;">🍱</div>
+              <span class="quick-label">订餐</span>
+            </div>
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#FFFDE7;">🍬</div>
+              <span class="quick-label">零食店</span>
+            </div>
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#F1F8E9;">🛵</div>
+              <span class="quick-label">代取外卖</span>
+            </div>
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#E3F2FD;">🖨️</div>
+              <span class="quick-label">打印</span>
+            </div>
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#F3E5F5;">♻️</div>
+              <span class="quick-label">闲置</span>
+            </div>
+            <div class="quick-item">
+              <div class="quick-icon" style="background:#E0F2F1;">💼</div>
+              <span class="quick-label">兼职</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice -->
+        <div class="section">
+          <div class="notice-card">
+            <div class="notice-icon">📢</div>
+            <div class="notice-content">
+              <p class="notice-title">校园公告</p>
+              <p class="notice-text">本周五第三食堂关闭维修，请提前备餐…</p>
+            </div>
+            <span class="notice-time">2h前</span>
+          </div>
+        </div>
+
+        <!-- Active order -->
+        <div class="section">
+          <div class="section-header">
+            <span class="section-title">进行中的订单</span>
+            <span class="section-more">全部 ›</span>
+          </div>
+          <div class="order-card">
+            <div class="order-header">
+              <div class="order-from">
+                <span class="order-tag">订餐</span>
+                <span class="order-name">第一食堂</span>
+              </div>
+              <span class="order-status">配送中</span>
+            </div>
+            <div class="order-progress">
+              <div class="progress-step">
+                <div class="step-dot done">✓</div>
+                <span class="step-label">已下单</span>
+              </div>
+              <div class="progress-line done"></div>
+              <div class="progress-step">
+                <div class="step-dot done">✓</div>
+                <span class="step-label">备餐中</span>
+              </div>
+              <div class="progress-line"></div>
+              <div class="progress-step">
+                <div class="step-dot active">🛵</div>
+                <span class="step-label">配送中</span>
+              </div>
+              <div class="progress-line"></div>
+              <div class="progress-step">
+                <div class="step-dot pending">🏠</div>
+                <span class="step-label">已送达</span>
+              </div>
+            </div>
+            <div class="order-items">
+              <div class="item-thumb">🍲</div>
+              <div class="item-info">
+                <p class="item-name">红烧肉套餐 × 1</p>
+                <p class="item-price">¥ 12.00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main modules -->
+        <div class="section">
+          <div class="section-header">
+            <span class="section-title">全部服务</span>
+          </div>
+          <div class="main-grid">
+            <div class="grid-card card-canteen" onclick="showPage('order')">
+              <div class="card-icon">🍱</div>
+              <div class="card-name">食堂订餐</div>
+              <div class="card-desc">4个食堂<br>新鲜美味</div>
+              <div class="card-badge">4家</div>
+            </div>
+            <div class="grid-card card-snack" onclick="showPage('snack')">
+              <div class="card-icon">🍬</div>
+              <div class="card-name">零食小店</div>
+              <div class="card-desc">宿舍便利<br>随时下单</div>
+              <div class="card-badge">营业中</div>
+            </div>
+            <div class="grid-card card-delivery" onclick="showPage('delivery')">
+              <div class="card-icon">🛵</div>
+              <div class="card-name">代取外卖</div>
+              <div class="card-desc">校门口到<br>宿舍门口</div>
+              <div class="card-badge">快速</div>
+            </div>
+            <div class="grid-card card-print" onclick="showPage('print')">
+              <div class="card-icon">🖨️</div>
+              <div class="card-name">打印服务</div>
+              <div class="card-desc">彩印黑白<br>双面单面</div>
+            </div>
+            <div class="grid-card card-idle" onclick="showPage('idle')">
+              <div class="card-icon">♻️</div>
+              <div class="card-name">闲置出售</div>
+              <div class="card-desc">二手交易<br>校园同学</div>
+            </div>
+            <div class="grid-card card-parttime" onclick="showPage('parttime')">
+              <div class="card-icon">💼</div>
+              <div class="card-name">兼职大厅</div>
+              <div class="card-desc">食堂送餐<br>灵活赚钱</div>
+              <div class="card-badge">12条</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div style="width:390px; background:white; border-top:1px solid #F0EDE8; display:flex; border-radius:0 0 50px 50px; overflow:hidden;">
+      <div class="nav-item active" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 24px;cursor:pointer;">
+        <span style="font-size:22px;">🏠</span>
+        <span style="font-size:10px;font-weight:700;color:var(--orange);">首页</span>
+        <div class="nav-dot"></div>
+      </div>
+      <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 24px;cursor:pointer;">
+        <span style="font-size:22px;">📋</span>
+        <span style="font-size:10px;font-weight:600;color:#888;">订单</span>
+      </div>
+      <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 24px;cursor:pointer;">
+        <span style="font-size:22px;">💬</span>
+        <span style="font-size:10px;font-weight:600;color:#888;">消息</span>
+      </div>
+      <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 24px;cursor:pointer;">
+        <span style="font-size:22px;">👤</span>
+        <span style="font-size:10px;font-weight:600;color:#888;">我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: ORDER -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">🍱 订餐页</p>
+    <div class="phone">
+      <div class="phone-scroll">
+        <!-- Header -->
+        <div style="background:linear-gradient(135deg,#FF5722,#FF7043);padding:48px 24px 24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;">‹</div>
+            <p style="font-size:18px;font-weight:900;color:white;">食堂订餐</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.2);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:14px;">🔍</span>
+            <p style="font-size:13px;color:rgba(255,255,255,0.8);">搜索菜品…</p>
+          </div>
+        </div>
+
+        <!-- Canteen tabs -->
+        <div style="padding:20px 20px 0;">
+          <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;">
+            <div style="flex-shrink:0;background:#FF5722;color:white;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;">全部</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">第一食堂</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">第二食堂</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">第三食堂</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">第四食堂</div>
+          </div>
+        </div>
+
+        <!-- Canteen card -->
+        <div style="padding:16px 20px 0;">
+          <div style="background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(255,87,34,0.08);">
+            <div style="background:linear-gradient(135deg,#FFF3F0,#FFE0D0);padding:16px;display:flex;gap:12px;align-items:center;">
+              <div style="width:50px;height:50px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;">🏫</div>
+              <div>
+                <p style="font-size:16px;font-weight:900;">第一食堂</p>
+                <p style="font-size:12px;color:#888;margin-top:2px;">⭐ 4.8 · 营业中 · 11:00-20:00</p>
+              </div>
+              <div style="margin-left:auto;background:var(--orange);color:white;border-radius:10px;padding:4px 12px;font-size:12px;font-weight:700;">进入</div>
+            </div>
+            <!-- Dish items -->
+            <div style="padding:12px 16px;">
+              <p style="font-size:13px;font-weight:700;color:#888;margin-bottom:10px;">🔥 热门菜品</p>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:56px;height:56px;background:#FFF3F0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;">🍲</div>
+                  <div style="flex:1;">
+                    <p style="font-size:14px;font-weight:700;">红烧肉套餐</p>
+                    <p style="font-size:11px;color:#888;margin-top:2px;">米饭+红烧肉+青菜</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <p style="font-size:15px;font-weight:900;color:var(--orange);">¥12</p>
+                    <div style="background:var(--orange);color:white;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:auto;margin-top:4px;cursor:pointer;">+</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:56px;height:56px;background:#FFF9E7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;">🍜</div>
+                  <div style="flex:1;">
+                    <p style="font-size:14px;font-weight:700;">番茄鸡蛋面</p>
+                    <p style="font-size:11px;color:#888;margin-top:2px;">手工面条+番茄鸡蛋</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <p style="font-size:15px;font-weight:900;color:var(--orange);">¥8</p>
+                    <div style="background:#F5F5F5;color:#ccc;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:auto;margin-top:4px;">+</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:56px;height:56px;background:#E8F5E9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;">🥗</div>
+                  <div style="flex:1;">
+                    <p style="font-size:14px;font-weight:700;">素菜套餐</p>
+                    <p style="font-size:11px;color:#888;margin-top:2px;">米饭+2素菜+豆腐汤</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <p style="font-size:15px;font-weight:900;color:var(--orange);">¥9</p>
+                    <div style="background:#F5F5F5;color:#ccc;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:auto;margin-top:4px;">+</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Bar -->
+        <div style="position:sticky;bottom:0;margin:20px;background:#1A1A1A;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">
+          <div style="position:relative;">
+            <span style="font-size:26px;">🛒</span>
+            <div style="position:absolute;top:-4px;right:-4px;background:var(--orange);color:white;width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;">1</div>
+          </div>
+          <div style="flex:1;">
+            <p style="font-size:16px;font-weight:900;color:white;">¥12.00</p>
+            <p style="font-size:11px;color:#888;">已选1件</p>
+          </div>
+          <div style="background:var(--orange);color:white;padding:10px 20px;border-radius:12px;font-size:14px;font-weight:700;">去结算</div>
+        </div>
+
+        <div class="pb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: PRINT -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">🖨️ 打印服务</p>
+    <div class="phone">
+      <div class="phone-scroll">
+        <div style="background:linear-gradient(135deg,#2196F3,#42A5F5);padding:48px 24px 28px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;">‹</div>
+            <p style="font-size:18px;font-weight:900;color:white;">打印服务</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:16px;padding:16px;text-align:center;">
+            <p style="font-size:32px;margin-bottom:6px;">🖨️</p>
+            <p style="font-size:14px;font-weight:700;color:white;">上传文件，按需打印</p>
+            <p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:4px;">支持 PDF · Word · 图片</p>
+          </div>
+        </div>
+
+        <!-- Upload area -->
+        <div style="padding:20px;">
+          <div style="background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(33,150,243,0.1);">
+            <p style="font-size:15px;font-weight:800;margin-bottom:14px;">📎 上传文件</p>
+            <div style="border:2px dashed #E3F2FD;border-radius:14px;padding:24px;text-align:center;cursor:pointer;">
+              <p style="font-size:36px;">📄</p>
+              <p style="font-size:14px;font-weight:600;color:#2196F3;margin-top:8px;">点击选择文件</p>
+              <p style="font-size:11px;color:#aaa;margin-top:4px;">PDF · Word · JPG · PNG</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print options -->
+        <div style="padding:0 20px;">
+          <div style="background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(33,150,243,0.1);">
+            <p style="font-size:15px;font-weight:800;margin-bottom:16px;">⚙️ 打印选项</p>
+            
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:8px;">打印面数</p>
+            <div style="display:flex;gap:10px;margin-bottom:16px;">
+              <div style="flex:1;background:#E3F2FD;border:2px solid #2196F3;border-radius:12px;padding:12px;text-align:center;cursor:pointer;">
+                <p style="font-size:16px;">📃</p>
+                <p style="font-size:13px;font-weight:700;color:#2196F3;margin-top:4px;">单面</p>
+              </div>
+              <div style="flex:1;background:#F5F5F5;border:2px solid transparent;border-radius:12px;padding:12px;text-align:center;cursor:pointer;">
+                <p style="font-size:16px;">📋</p>
+                <p style="font-size:13px;font-weight:700;color:#888;margin-top:4px;">双面</p>
+              </div>
+            </div>
+
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:8px;">颜色模式</p>
+            <div style="display:flex;gap:10px;margin-bottom:16px;">
+              <div style="flex:1;background:#F5F5F5;border:2px solid transparent;border-radius:12px;padding:12px;text-align:center;cursor:pointer;">
+                <p style="font-size:16px;">⬛</p>
+                <p style="font-size:13px;font-weight:700;color:#888;margin-top:4px;">黑白<br><span style="font-size:11px;font-weight:400;">¥0.15/页</span></p>
+              </div>
+              <div style="flex:1;background:#FFF3E0;border:2px solid #FF9800;border-radius:12px;padding:12px;text-align:center;cursor:pointer;">
+                <p style="font-size:16px;">🌈</p>
+                <p style="font-size:13px;font-weight:700;color:#FF9800;margin-top:4px;">彩印<br><span style="font-size:11px;font-weight:400;">¥1.50/页</span></p>
+              </div>
+            </div>
+
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:8px;">份数</p>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="width:36px;height:36px;background:#E3F2FD;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#2196F3;cursor:pointer;">-</div>
+              <p style="font-size:20px;font-weight:900;min-width:24px;text-align:center;">1</p>
+              <div style="width:36px;height:36px;background:#2196F3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;cursor:pointer;">+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div style="padding:16px 20px;">
+          <div style="background:white;border-radius:20px;padding:16px 20px;box-shadow:0 4px 20px rgba(33,150,243,0.1);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <p style="font-size:13px;color:#888;">文件</p>
+              <p style="font-size:13px;font-weight:600;">未选择</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <p style="font-size:13px;color:#888;">打印方式</p>
+              <p style="font-size:13px;font-weight:600;">单面 · 彩印</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #F5F5F5;">
+              <p style="font-size:14px;font-weight:700;">预估费用</p>
+              <p style="font-size:18px;font-weight:900;color:#2196F3;">— 元</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 20px 40px;">
+          <div style="background:#2196F3;border-radius:18px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(33,150,243,0.35);">
+            <p style="font-size:16px;font-weight:900;color:white;">📤 提交打印订单</p>
+          </div>
+        </div>
+
+        <div class="pb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: PART TIME -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">💼 兼职大厅</p>
+    <div class="phone">
+      <div class="phone-scroll">
+        <div style="background:linear-gradient(135deg,#009688,#26A69A);padding:48px 24px 24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;">‹</div>
+            <p style="font-size:18px;font-weight:900;color:white;">兼职大厅</p>
+            <div style="margin-left:auto;background:rgba(255,255,255,0.2);color:white;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">发布兼职</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:12px;padding:12px;text-align:center;">
+              <p style="font-size:22px;font-weight:900;color:white;">12</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.7);">待接单</p>
+            </div>
+            <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:12px;padding:12px;text-align:center;">
+              <p style="font-size:22px;font-weight:900;color:white;">¥15</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.7);">最高时薪</p>
+            </div>
+            <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:12px;padding:12px;text-align:center;">
+              <p style="font-size:22px;font-weight:900;color:white;">4</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.7);">类型</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div style="padding:16px 20px 0;">
+          <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;">
+            <div style="flex-shrink:0;background:#009688;color:white;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;">全部</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">🏫 食堂帮工</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">🛵 校内送餐</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">📦 搬运行李</div>
+            <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">🛍️ 代取外卖</div>
+          </div>
+        </div>
+
+        <!-- Job cards -->
+        <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px;">
+          
+          <div style="background:white;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,150,136,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:44px;height:44px;background:#E0F2F1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🏫</div>
+                <div>
+                  <div style="background:#E0F2F1;color:#009688;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:3px;">食堂帮工</div>
+                  <p style="font-size:14px;font-weight:800;">第一食堂 · 配餐员</p>
+                </div>
+              </div>
+              <p style="font-size:17px;font-weight:900;color:#009688;">¥12<span style="font-size:11px;color:#888;font-weight:400;">/时</span></p>
+            </div>
+            <p style="font-size:12px;color:#666;line-height:1.6;margin-bottom:10px;">负责午餐时段（11:00-13:00）配餐工作，需穿着食堂工作服。适合时间充裕的同学。</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">📅 每周一三五</span>
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">⏰ 11:00-13:00</span>
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">👥 招3人</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <p style="font-size:11px;color:#aaa;">发布：第一食堂 · 2小时前</p>
+              <div style="background:#009688;color:white;padding:8px 20px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;">立即接单</div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,150,136,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:44px;height:44px;background:#FFF3F0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🛵</div>
+                <div>
+                  <div style="background:#FFF3F0;color:var(--orange);font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:3px;">校内送餐</div>
+                  <p style="font-size:14px;font-weight:800;">第二食堂 · 外卖骑手</p>
+                </div>
+              </div>
+              <p style="font-size:17px;font-weight:900;color:var(--orange);">¥3<span style="font-size:11px;color:#888;font-weight:400;">/单</span></p>
+            </div>
+            <p style="font-size:12px;color:#666;line-height:1.6;margin-bottom:10px;">接收食堂外卖订单，送至指定宿舍楼。自由接单，多劳多得。需有自行车或电动车。</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">⏰ 自由时段</span>
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">🔓 随时接单</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <p style="font-size:11px;color:#aaa;">发布：第二食堂 · 5小时前</p>
+              <div style="background:var(--orange);color:white;padding:8px 20px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;">立即接单</div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,150,136,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:44px;height:44px;background:#F3E5F5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">📦</div>
+                <div>
+                  <div style="background:#F3E5F5;color:#9C27B0;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:3px;">搬运行李</div>
+                  <p style="font-size:14px;font-weight:800;">宿舍楼间行李搬运</p>
+                </div>
+              </div>
+              <p style="font-size:17px;font-weight:900;color:#9C27B0;">¥20<span style="font-size:11px;color:#888;font-weight:400;">/次</span></p>
+            </div>
+            <p style="font-size:12px;color:#666;line-height:1.6;margin-bottom:10px;">从4号宿舍楼搬至2号宿舍楼，行李约5件。需要2人协作，每人¥20。明天上午9点。</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">📍 4号楼→2号楼</span>
+              <span style="background:#F5F5F5;color:#666;font-size:11px;padding:3px 8px;border-radius:6px;">📅 明天 09:00</span>
+              <span style="background:#FFF3F0;color:var(--orange);font-size:11px;padding:3px 8px;border-radius:6px;">🔥 急</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <p style="font-size:11px;color:#aaa;">同学发布 · 30分钟前</p>
+              <div style="background:#9C27B0;color:white;padding:8px 20px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;">立即接单</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="pb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: DELIVERY -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">🛵 代取外卖</p>
+    <div class="phone">
+      <div class="phone-scroll">
+        <div style="background:linear-gradient(135deg,#4CAF50,#66BB6A);padding:48px 24px 24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;">‹</div>
+            <p style="font-size:18px;font-weight:900;color:white;">代取外卖</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:white;border-radius:16px;padding:14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+              <p style="font-size:24px;">📍</p>
+              <p style="font-size:14px;font-weight:800;color:#1A1A1A;margin-top:4px;">我要发单</p>
+              <p style="font-size:11px;color:#888;">发布取外卖需求</p>
+            </div>
+            <div style="flex:1;background:rgba(255,255,255,0.2);border-radius:16px;padding:14px;text-align:center;">
+              <p style="font-size:24px;">🛵</p>
+              <p style="font-size:14px;font-weight:800;color:white;margin-top:4px;">我要接单</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.7);">帮忙取外卖赚钱</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publish form -->
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+          <p style="font-size:16px;font-weight:900;">📋 发布代取需求</p>
+
+          <div style="background:white;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(76,175,80,0.08);">
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:8px;">取餐地点</p>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;background:#E8F5E9;border:2px solid #4CAF50;border-radius:10px;padding:10px;text-align:center;cursor:pointer;">
+                <p style="font-size:13px;font-weight:700;color:#4CAF50;">🏫 校门口</p>
+                <p style="font-size:10px;color:#888;margin-top:2px;">校外外卖</p>
+              </div>
+              <div style="flex:1;background:#F5F5F5;border:2px solid transparent;border-radius:10px;padding:10px;text-align:center;cursor:pointer;">
+                <p style="font-size:13px;font-weight:700;color:#888;">🏢 校内</p>
+                <p style="font-size:10px;color:#888;margin-top:2px;">校内食堂</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(76,175,80,0.08);">
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:12px;">订单信息</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <p style="font-size:12px;color:#888;width:60px;flex-shrink:0;">性别</p>
+                <div style="display:flex;gap:8px;">
+                  <div style="background:#E8F5E9;border:1.5px solid #4CAF50;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:#4CAF50;cursor:pointer;">男</div>
+                  <div style="background:#F5F5F5;border:1.5px solid transparent;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;color:#888;cursor:pointer;">女</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <p style="font-size:12px;color:#888;width:60px;flex-shrink:0;">宿舍楼</p>
+                <div style="flex:1;background:#F8F8F8;border-radius:8px;padding:10px 12px;font-size:13px;color:#888;">3号楼 204室</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <p style="font-size:12px;color:#888;width:60px;flex-shrink:0;">手机尾号</p>
+                <div style="flex:1;background:#F8F8F8;border-radius:8px;padding:10px 12px;font-size:13px;color:#888;">后4位（如 6789）</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <p style="font-size:12px;color:#888;width:60px;flex-shrink:0;">取餐码</p>
+                <div style="flex:1;background:#F8F8F8;border-radius:8px;padding:10px 12px;font-size:13px;color:#888;">输入取餐验证码</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(76,175,80,0.08);">
+            <p style="font-size:12px;color:#888;font-weight:600;margin-bottom:10px;">悬赏金额</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div style="background:#E8F5E9;border:2px solid #4CAF50;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#4CAF50;cursor:pointer;">¥2</div>
+              <div style="background:#F5F5F5;border:2px solid transparent;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:#888;cursor:pointer;">¥3</div>
+              <div style="background:#F5F5F5;border:2px solid transparent;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:#888;cursor:pointer;">¥5</div>
+              <div style="background:#F5F5F5;border:2px solid transparent;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:#888;cursor:pointer;">自定义</div>
+            </div>
+          </div>
+
+          <div style="background:#4CAF50;border-radius:18px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(76,175,80,0.35);">
+            <p style="font-size:16px;font-weight:900;color:white;">📤 发布需求</p>
+          </div>
+        </div>
+        <div class="pb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6: IDLE -->
+  <div class="page-wrapper">
+    <p class="page-label" style="color:#aaa;">♻️ 闲置出售</p>
+    <div class="phone">
+      <div class="phone-scroll">
+        <div style="background:linear-gradient(135deg,#9C27B0,#AB47BC);padding:48px 24px 24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;">‹</div>
+            <p style="font-size:18px;font-weight:900;color:white;">闲置市场</p>
+            <div style="margin-left:auto;background:rgba(255,255,255,0.2);color:white;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">+ 发布</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:14px;">🔍</span>
+            <p style="font-size:13px;color:rgba(255,255,255,0.7);">搜索闲置商品…</p>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div style="padding:16px 20px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;">
+          <div style="flex-shrink:0;background:#9C27B0;color:white;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;">全部</div>
+          <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">📚 教材书籍</div>
+          <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">💻 数码电器</div>
+          <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">👕 衣物</div>
+          <div style="flex-shrink:0;background:white;color:#666;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.06);">🎮 其他</div>
+        </div>
+
+        <!-- Grid -->
+        <div style="padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(156,39,176,0.08);cursor:pointer;">
+            <div style="background:#F3E5F5;height:100px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;">
+              📚
+              <div style="position:absolute;top:8px;right:8px;background:#9C27B0;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;">9成新</div>
+            </div>
+            <div style="padding:10px;">
+              <p style="font-size:13px;font-weight:800;line-height:1.3;">高等数学教材（上下册）</p>
+              <p style="font-size:11px;color:#888;margin-top:3px;line-height:1.4;">基本无笔记，学完不用了</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <p style="font-size:16px;font-weight:900;color:#9C27B0;">¥25</p>
+                <p style="font-size:10px;color:#aaa;">3楼同学</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(156,39,176,0.08);cursor:pointer;">
+            <div style="background:#E8F5E9;height:100px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;">
+              🎧
+              <div style="position:absolute;top:8px;right:8px;background:#4CAF50;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;">95新</div>
+            </div>
+            <div style="padding:10px;">
+              <p style="font-size:13px;font-weight:800;line-height:1.3;">蓝牙耳机 索尼WH</p>
+              <p style="font-size:11px;color:#888;margin-top:3px;line-height:1.4;">用了3个月，无损伤</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <p style="font-size:16px;font-weight:900;color:#9C27B0;">¥180</p>
+                <p style="font-size:10px;color:#aaa;">5楼同学</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(156,39,176,0.08);cursor:pointer;">
+            <div style="background:#FFF3E0;height:100px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;">
+              💻
+              <div style="position:absolute;top:8px;right:8px;background:#FF9800;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;">8成新</div>
+            </div>
+            <div style="padding:10px;">
+              <p style="font-size:13px;font-weight:800;line-height:1.3;">华为平板 M6 10寸</p>
+              <p style="font-size:11px;color:#888;margin-top:3px;line-height:1.4;">配键盘手写笔出售</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <p style="font-size:16px;font-weight:900;color:#9C27B0;">¥600</p>
+                <p style="font-size:10px;color:#aaa;">2楼同学</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(156,39,176,0.08);cursor:pointer;">
+            <div style="background:#E3F2FD;height:100px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;">
+              🚲
+              <div style="position:absolute;top:8px;right:8px;background:#2196F3;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;">7成新</div>
+            </div>
+            <div style="padding:10px;">
+              <p style="font-size:13px;font-weight:800;line-height:1.3;">自行车 折叠款</p>
+              <p style="font-size:11px;color:#888;margin-top:3px;line-height:1.4;">骑行顺畅，毕业转手</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <p style="font-size:16px;font-weight:900;color:#9C27B0;">¥120</p>
+                <p style="font-size:10px;color:#aaa;">1楼同学</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="background:#111;padding:30px;text-align:center;">
+  <p style="color:#666;font-family:'Noto Sans SC',sans-serif;font-size:13px;">© 校园生活圈 UI Design · 6个核心页面 · 活力橙红主题</p>
+  <p style="color:#444;font-family:'Noto Sans SC',sans-serif;font-size:11px;margin-top:6px;">首页 · 订餐 · 打印 · 兼职大厅 · 代取外卖 · 闲置市场</p>
+</div>
+
+<script>
+  // Add hover effects
+  document.querySelectorAll('.grid-card, .quick-item, .nav-item').forEach(el => {
+    el.addEventListener('mouseenter', () => el.style.transform = 'scale(0.97)');
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+</script>
+</body>
+</html>

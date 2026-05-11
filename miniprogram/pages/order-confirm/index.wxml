@@ -1,0 +1,69 @@
+<view class="confirm-page">
+  <block wx:if="{{hasOrder}}">
+    <view class="tip-card">当前为测试支付流程，下单后会直接写入数据库。</view>
+
+    <view class="section card">
+      <view class="section-title">收货信息</view>
+      <view class="row">
+        <input class="input half" placeholder="宿舍楼" data-field="dormitory" value="{{address.dormitory}}" bindinput="onInput" />
+        <input class="input half" placeholder="房间号" data-field="room" value="{{address.room}}" bindinput="onInput" />
+      </view>
+      <view class="row">
+        <input class="input half" type="number" maxlength="11" placeholder="手机号" data-field="phone" value="{{address.phone}}" bindinput="onInput" />
+        <input class="input half" placeholder="学号" data-field="studentId" value="{{address.studentId}}" bindinput="onInput" />
+      </view>
+      <textarea class="textarea" maxlength="100" placeholder="备注（可选）" data-field="remark" value="{{remark}}" bindinput="onInput" />
+    </view>
+
+    <view class="section card">
+      <view class="section-title">菜品明细（{{order.cartCount}}件）</view>
+      <view wx:for="{{order.items}}" wx:key="productId" class="item-row">
+        <view class="item-left">
+          <view class="item-thumb">
+            <image wx:if="{{item.imageUrl}}" class="item-thumb-image" src="{{item.imageUrl}}" mode="aspectFill" />
+            <text wx:else>{{item.emoji}}</text>
+          </view>
+          <view>
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-sub">{{item.descText}}</view>
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="item-price">¥{{item.amountText}}</view>
+          <view class="item-qty">x{{item.qty}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">配送方式</view>
+      <view class="option-row">
+        <view wx:for="{{deliveryOptions}}" wx:key="key" class="{{item.className}}" data-key="{{item.key}}" bindtap="onSelectDelivery">
+          {{item.displayText}}
+        </view>
+      </view>
+
+      <view class="section-title payment-title">支付方式</view>
+      <view class="option-row">
+        <view wx:for="{{paymentOptions}}" wx:key="key" class="{{item.className}}" data-key="{{item.key}}" bindtap="onSelectPayment">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="sum-row"><text>商品金额</text><text>¥{{order.subtotalText}}</text></view>
+      <view class="sum-row"><text>配送费</text><text>¥{{deliveryFeeText}}</text></view>
+      <view class="sum-row total"><text>合计</text><text>¥{{totalAmountText}}</text></view>
+    </view>
+
+    <button class="submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitOrder">确认支付并下单</button>
+    <view class="bottom-space"></view>
+  </block>
+
+  <block wx:else>
+    <view class="empty-card">
+      <view class="empty-title">购物车为空</view>
+      <view class="empty-sub">请先返回订餐页选择菜品</view>
+      <button class="back-btn" bindtap="backToOrder">返回订餐页</button>
+    </view>
+  </block>
+</view>

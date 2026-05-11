@@ -1,0 +1,60 @@
+<view class="publish-page">
+  <view class="header-card">
+    <view class="title">发布代取外卖</view>
+    <view class="sub">填写需求后，接单同学会在接单大厅看到你的订单。</view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">外卖平台</text>
+      <picker mode="selector" range="{{platformOptions}}" value="{{platformIndex}}" bindchange="onPlatformChange">
+        <view class="picker">{{platformOptions[platformIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">取餐地点</text>
+      <input class="input" placeholder="例如 东门外卖取餐点" data-field="pickupPoint" value="{{form.pickupPoint}}" bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">取餐码</text>
+      <input class="input" placeholder="仅接单后可见，建议4位以上" data-field="pickupCode" value="{{form.pickupCode}}" bindinput="onInput" />
+    </view>
+
+    <view class="row">
+      <view class="form-item half">
+        <text class="label">宿舍楼</text>
+        <input class="input" placeholder="例如 3号楼" data-field="dormitory" value="{{form.dormitory}}" bindinput="onInput" />
+      </view>
+      <view class="form-item half">
+        <text class="label">房间号</text>
+        <input class="input" placeholder="例如 204" data-field="room" value="{{form.room}}" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="form-item half">
+        <text class="label">手机号后4位</text>
+        <input class="input" type="number" maxlength="4" placeholder="例如 6789" data-field="phoneTail" value="{{form.phoneTail}}" bindinput="onInput" />
+      </view>
+      <view class="form-item half">
+        <text class="label">悬赏金额（元）</text>
+        <input class="input" type="digit" placeholder="例如 2 或 3" data-field="reward" value="{{form.reward}}" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">补充说明（可选）</text>
+      <textarea class="textarea" maxlength="100" placeholder="例如 到了宿舍楼下联系我" data-field="remark" value="{{form.remark}}" bindinput="onInput" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn ghost" bindtap="fillDemo">一键填示例</button>
+      <button class="btn primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">立即发布</button>
+    </view>
+
+    <button class="link-btn" bindtap="goToMealPublish">去发布餐品 &gt;</button>
+    <button class="link-btn" bindtap="goToHall">去接单大厅 &gt;</button>
+  </view>
+</view>

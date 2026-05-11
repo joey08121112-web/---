@@ -1,0 +1,167 @@
+page {
+  background: #F8F5F2;
+}
+
+.login-page {
+  min-height: 100vh;
+  padding: 24px 20px 36px;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-top: 10px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+.form-card {
+  margin-top: 18px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.avatar-btn {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px dashed #FFB9A2;
+  background: #FFF3F0;
+  overflow: hidden;
+  margin: 2px auto 16px;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF5722;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-item {
+  margin-bottom: 12px;
+}
+
+.role-row {
+  display: flex;
+  gap: 10px;
+}
+
+.role-item {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #F0EDE8;
+  background: #F8F5F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
+}
+
+.role-item.active {
+  border-color: #FF5722;
+  background: #FFF3F0;
+  color: #FF5722;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  background: #F8F5F2;
+  border: 1px solid #F0EDE8;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #1A1A1A;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.half {
+  flex: 1;
+}
+
+.gender-group {
+  display: flex;
+  gap: 10px;
+}
+
+.gender-item {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #F0EDE8;
+  background: #F8F5F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.gender-item.active {
+  border-color: #FF5722;
+  background: #FFF3F0;
+  color: #FF5722;
+  font-weight: 700;
+}
+
+.submit-btn {
+  margin-top: 6px;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 22px;
+  background: #FF5722;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.tips {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  line-height: 1.5;
+}

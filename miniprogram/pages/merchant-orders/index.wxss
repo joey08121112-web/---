@@ -1,0 +1,181 @@
+page {
+  background: #F8F5F2;
+}
+
+.merchant-page {
+  padding: 16px;
+}
+
+.header-card {
+  background: linear-gradient(135deg, #FF5722 0%, #FF8A50 50%, #FFB300 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.18);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.count {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loading {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #777;
+}
+
+.empty-card {
+  margin-top: 12px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px 14px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.empty-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #888;
+}
+
+.list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.08);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.no {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: #777;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status.pending {
+  color: #FF9800;
+}
+
+.status.accepted,
+.status.preparing,
+.status.delivering {
+  color: #4CAF50;
+}
+
+.status.completed {
+  color: #666;
+}
+
+.status.cancelled {
+  color: #999;
+}
+
+.merchant {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.summary {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #333;
+}
+
+.meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #777;
+}
+
+.amount-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #F0EDE8;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.amount {
+  font-size: 13px;
+  color: #FF5722;
+  font-weight: 900;
+}
+
+.total {
+  font-size: 12px;
+  color: #999;
+}
+
+.action-row {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  height: 34px;
+  line-height: 34px;
+  border-radius: 17px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn.primary {
+  background: #FF5722;
+  color: #fff;
+}
+
+.btn.ghost {
+  background: #FFF3F0;
+  color: #FF5722;
+}
